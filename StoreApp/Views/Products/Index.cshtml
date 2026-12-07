@@ -1,0 +1,93 @@
+@model IEnumerable<StoreApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+<a asp-action="Create"
+   class="btn btn-primary mb-3">
+
+    Add Product
+
+</a>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Warranty</th>
+            <th>Tags</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var product in Model)
+        {
+            <tr>
+
+                <td>@product.Id</td>
+
+                <td>@product.Name</td>
+
+                <td>@product.Price.ToString("F3") OMR</td>
+
+                <td>@product.Category.Name</td>
+
+                <td>@product.Detail?.Description</td>
+
+                <td>@product.Detail?.Warranty</td>
+
+                <td>
+                    @foreach (var tag in product.Tags)
+                    {
+                        <span class="badge bg-info text-dark">
+                            @tag.Name
+                        </span>
+                    }
+                </td>
+
+                <td>
+
+                    <a asp-action="Edit"
+                       asp-route-id="@product.Id"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a asp-action="Details"
+                       asp-route-id="@product.Id"
+                       class="btn btn-info btn-sm">
+
+                        Details
+
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@product.Id"
+                       class="btn btn-danger btn-sm">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,31 @@
+@model StoreApp.ViewModels.ProductViewModel
+
+@{
+    ViewData["Title"] = "Create Product";
+}
+
+<h2>Create Product</h2>
+
+<form asp-action="Create" method="post">
+
+    <partial name="_ProductForm" model="Model" />
+
+    <button type="submit"
+            class="btn btn-primary">
+
+        Save Product
+
+    </button>
+
+    <a asp-action="Index"
+       class="btn btn-secondary">
+
+        Back
+
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
